@@ -1,3 +1,7 @@
+#--------------------------------->
+#PySide6 Resources/Dependencies
+#--------------------------------->
+
 from PySide6.QtWidgets import (
     QVBoxLayout,
     QHBoxLayout
@@ -7,7 +11,15 @@ from PySide6.QtGui import QFontDatabase
 
 from PySide6.QtCore import Qt
 
+#--------------------------------------->
+#Internal Code Resources/Dependencies
+#--------------------------------------->
+
 from ui import widgets
+
+#-------------------------->
+#Main layout - Rückgabe
+#-------------------------->
 
 def main_layout():
     font_id = QFontDatabase.addApplicationFont("Rubik-Italic-VariableFont_wght.ttf")
@@ -21,6 +33,11 @@ def main_layout():
 
     main_layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
     main_layout.addLayout(button_layout_var, Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter)
+
+
+#-------------------------->
+#Button layout - Rückgabe
+#-------------------------->
 
 def button_layout(font):
     button_layout = QHBoxLayout()

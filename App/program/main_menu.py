@@ -1,45 +1,26 @@
 import sys
 
+#--------------------------------->
+#PySide6 Resources/Dependencies
+#--------------------------------->
+
 from PySide6.QtWidgets import (
-    QApplication,
-    QWidget,
-    QVBoxLayout,
-    QHBoxLayout
+    QApplication
 )
 
-from PySide6.QtGui import QFontDatabase
+#--------------------------------------->
+#Internal Code Resources/Dependencies
+#--------------------------------------->
 
-from PySide6.QtCore import Qt
+from ui import windows
 
-import imp_vars
-
-from ui import widgets
+#--------------->
+#Application
+#--------------->
 
 app = QApplication(sys.argv)
 
-window = QWidget()
-window.setWindowTitle("Vokabeltrainer")
-window.resize(1200, 800)
-
-font_id = QFontDatabase.addApplicationFont("Rubik-Italic-VariableFont_wght.ttf")
-rubik_italic = QFontDatabase.applicationFontFamilies(font_id)[0]
-
-main_layout = QVBoxLayout()
-
-label = widgets.heading_label(rubik_italic)
-
-button_layout = QHBoxLayout()
-
-vocab_button = widgets.vocab_button(rubik_italic)
-
-button_layout.addWidget(vocab_button, alignment = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignCenter)
-
-main_layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
-main_layout.addLayout(button_layout, Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter)
-
-
-window.setLayout(main_layout)
-window.setStyleSheet(f"background-color: {imp_vars.UI_BACKGROUND_BLUE};")
+window = windows.initialize_main_window()
 
 window.show()
 

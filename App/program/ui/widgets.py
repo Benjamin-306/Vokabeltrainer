@@ -1,12 +1,24 @@
+#--------------------------------->
+#PySide6 Resources/Dependencies
+#--------------------------------->
+
 from PySide6.QtWidgets import (
-    QWidget,
     QLabel,
     QPushButton,
 )
 
 from PySide6.QtGui import QFont
 
+#--------------------------------------->
+#Internal Code Resources/Dependencies
+#--------------------------------------->
+
 import imp_vars
+
+
+#------------------------->
+#Heading Label Rückgabe
+#------------------------->
 
 def heading_label(font):
     label = QLabel("Vokabeltrainer")
@@ -21,6 +33,10 @@ def heading_label(font):
     label.setStyleSheet(f"color: {imp_vars.TEXT_COLOR};")
 
     return label
+
+#------------------------->
+#Vocab Button Rückgabe
+#------------------------->
 
 def vocab_button(font):
     vocab_button = QPushButton("Vokabeln")
