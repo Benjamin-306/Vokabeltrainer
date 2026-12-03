@@ -17,11 +17,13 @@ from ui import windows
 #--------------->
 #Application
 #--------------->
+def main():
+    app = QApplication(sys.argv)
 
-app = QApplication(sys.argv)
+    window = windows.initialize_main_window()
 
-window = windows.initialize_main_window()
+    window.show()
 
-window.show()
+    sys.exit(app.exec())
 
-sys.exit(app.exec())
+main()

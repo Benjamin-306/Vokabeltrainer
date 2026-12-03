@@ -7,8 +7,6 @@ from PySide6.QtWidgets import (
     QGridLayout
 )
 
-from PySide6.QtGui import QFontDatabase
-
 from PySide6.QtCore import Qt
 
 #--------------------------------------->
@@ -17,19 +15,21 @@ from PySide6.QtCore import Qt
 
 from ui import widgets
 
+import imp_vars
+
 #-------------------------->
 #Main layout - Rückgabe
 #-------------------------->
 
-def main_layout():
-    font_id = QFontDatabase.addApplicationFont("Rubik-Italic-VariableFont_wght.ttf")
-    rubik_italic = QFontDatabase.applicationFontFamilies(font_id)[0]
+def main_layout(vocab_window_callback, language_window_callback, profile_window_callback):
 
     main_layout = QVBoxLayout()
 
-    label = widgets.heading_label(rubik_italic)
+    rubik_italic = imp_vars.initialize_fonts()
 
-    button_layout_var = button_layout(rubik_italic)
+    label = widgets.heading_label(rubik_italic, "Vokabeltrainer")
+
+    button_layout_var = button_layout(rubik_italic, vocab_window_callback, language_window_callback, profile_window_callback)
 
     main_layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
     main_layout.addLayout(button_layout_var)
@@ -37,11 +37,11 @@ def main_layout():
     return main_layout
 
 
-#-------------------------->
-#Button layout - Rückgabe
-#-------------------------->
+#----------------------------------------------->
+#Button layout - Rückgabe + Button Handling
+#----------------------------------------------->
 
-def button_layout(font):
+def button_layout(font, vocab_window_callback, language_window_callback, profile_window_callback):
     button_layout = QGridLayout()
     button_layout.setColumnStretch(0, 1)
     button_layout.setColumnStretch(1, 1)
@@ -55,4 +55,32 @@ def button_layout(font):
     button_layout.addWidget(language_button, 0, 1, Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter)
     button_layout.addWidget(profile_button, 0, 2, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
 
+    vocab_button.clicked.connect(vocab_window_callback)
+    language_button.clicked.connect(language_window_callback)
+    profile_button.clicked.connect(profile_window_callback)
+
     return button_layout
+
+def vocab_layout(font):
+    layout = QVBoxLayout()
+    label = widgets.heading_label(font, "Vokabeltrainer - Vokabeln")
+
+    layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+
+    return layout
+
+def language_layout(font):
+    layout = QVBoxLayout()
+    label = widgets.heading_label(font, "Vokabeltrainer - Fächer")
+
+    layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+
+    return layout
+
+def profile_layout(font):
+    layout = QVBoxLayout()
+    label = widgets.heading_label(font, "Vokabeltrainer - Profil")
+
+    layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+
+    return layout

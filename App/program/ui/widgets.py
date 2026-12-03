@@ -20,8 +20,8 @@ import imp_vars
 #Heading Label Rückgabe
 #------------------------->
 
-def heading_label(font):
-    label = QLabel("Vokabeltrainer")
+def heading_label(font, name):
+    label = QLabel(name)
 
     label_font = QFont()
     label_font.setFamily(font)
