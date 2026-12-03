@@ -9,8 +9,11 @@ button_style_main_menu = f"""
     QPushButton {{
         color: {TEXT_COLOR};
         background-color: {PRIMARY_BLUE};
-        border: none;
+        border-width: 3px;
+        border-style: solid;
+        border-color: black;
         border-radius: 15px;
+        padding: 4px
     }}
 
     QPushButton:hover {{
@@ -19,7 +22,7 @@ button_style_main_menu = f"""
 
     QPushButton:pressed {{
     background-color: {PRESSED_BLUE};
-    padding-left: 3px;
-    padding-top: 3px;
+    padding-left: 7px;
+    padding-top: 7px;
     }}
 """

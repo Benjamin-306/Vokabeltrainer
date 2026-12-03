@@ -4,7 +4,7 @@
 
 from PySide6.QtWidgets import (
     QVBoxLayout,
-    QHBoxLayout
+    QGridLayout
 )
 
 from PySide6.QtGui import QFontDatabase
@@ -32,7 +32,9 @@ def main_layout():
     button_layout_var = button_layout(rubik_italic)
 
     main_layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
-    main_layout.addLayout(button_layout_var, Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter)
+    main_layout.addLayout(button_layout_var)
+
+    return main_layout
 
 
 #-------------------------->
@@ -40,10 +42,17 @@ def main_layout():
 #-------------------------->
 
 def button_layout(font):
-    button_layout = QHBoxLayout()
+    button_layout = QGridLayout()
+    button_layout.setColumnStretch(0, 1)
+    button_layout.setColumnStretch(1, 1)
+    button_layout.setColumnStretch(2, 1)
     
     vocab_button = widgets.vocab_button(font)
+    language_button = widgets.language_button(font)
+    profile_button = widgets.profile_button(font)
 
-    button_layout.addWidget(vocab_button, alignment = Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignCenter)
+    button_layout.addWidget(vocab_button, 0, 0, Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter)
+    button_layout.addWidget(language_button, 0, 1, Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignVCenter)
+    button_layout.addWidget(profile_button, 0, 2, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
 
     return button_layout
