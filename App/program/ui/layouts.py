@@ -4,6 +4,7 @@
 
 from PySide6.QtWidgets import (
     QVBoxLayout,
+    QHBoxLayout,
     QGridLayout
 )
 
@@ -65,7 +66,10 @@ def vocab_layout(font):
     layout = QVBoxLayout()
     label = widgets.heading_label(font, "Vokabeltrainer - Vokabeln")
 
+    vocab_second_layout_var = vocab_second_layout(font)
+
     layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+    layout.addLayout(vocab_second_layout_var, Qt.AlignmentFlag.AlignHCenter)
 
     return layout
 
@@ -80,6 +84,35 @@ def language_layout(font):
 def profile_layout(font):
     layout = QVBoxLayout()
     label = widgets.heading_label(font, "Vokabeltrainer - Profil")
+
+    layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+
+    return layout
+
+def vocab_second_layout(font):
+    layout = QHBoxLayout()
+
+    vocab_directory_layout_var = vocab_directory_layout(font)
+    vocab_last_layout_var = vocab_last_layout(font)
+
+    layout.addLayout(vocab_directory_layout_var, Qt.AlignmentFlag.AlignLeft | Qt. AlignmentFlag.AlignTop)
+    layout.addLayout(vocab_last_layout_var, Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignTop)
+
+    return layout
+
+def vocab_directory_layout(font):
+    layout = QVBoxLayout()
+    label = widgets.heading_label(font, "Ordner:")
+    label.setStyleSheet(f"color: {imp_vars.TEXT_COLOR}; margin-top: 50px;")
+
+    layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+
+    return layout
+
+def vocab_last_layout(font):
+    layout = QVBoxLayout()
+    label = widgets.heading_label(font, "Letzte:")
+    label.setStyleSheet(f"color: {imp_vars.TEXT_COLOR}; margin-top: 50px;")
 
     layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
 
