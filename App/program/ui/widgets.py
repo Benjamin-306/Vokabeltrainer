@@ -94,3 +94,16 @@ def profile_button(font):
     """)
 
     return profile_button
+
+def custom_button(font, text: str):
+    custom_button = QPushButton(text)
+
+    custom_button_font = QFont()
+    custom_button_font.setFamily(font)
+    custom_button_font.setPointSize(48)
+    custom_button_font.setWeight(QFont.Weight.Medium)
+
+    custom_button.setFont(custom_button_font)
+    custom_button.setStyleSheet(imp_vars.button_style_main_menu)
+
+    return custom_button

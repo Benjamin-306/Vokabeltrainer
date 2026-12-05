@@ -76,8 +76,12 @@ def vocab_layout(font):
 def language_layout(font):
     layout = QVBoxLayout()
     label = widgets.heading_label(font, "Vokabeltrainer - Fächer")
+    language_button_layout_var = language_button_layout(font)
 
     layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+    layout.addStretch()
+    layout.addLayout(language_button_layout_var, Qt.AlignmentFlag.AlignHCenter)
+    layout.addStretch()
 
     return layout
 
@@ -115,5 +119,30 @@ def vocab_last_layout(font):
     label.setStyleSheet(f"color: {imp_vars.TEXT_COLOR}; margin-top: 50px;")
 
     layout.addWidget(label, alignment=Qt.AlignmentFlag.AlignHCenter | Qt.AlignmentFlag.AlignTop)
+
+    return layout
+
+def language_button_layout(font):
+    layout = QGridLayout()
+    layout.setHorizontalSpacing(20)
+    layout.setVerticalSpacing(60)
+
+    english = widgets.custom_button(font, "Englisch")
+    french = widgets.custom_button(font, "Französisch")
+    latin = widgets.custom_button(font, "Latein")
+    spanish = widgets.custom_button(font, "Spanisch")
+    physics = widgets.custom_button(font, "Physik")
+    chemistry = widgets.custom_button(font, "Chemie")
+    maths = widgets.custom_button(font, "Mathe")
+    geography = widgets.custom_button(font, "Erkunde")
+
+    layout.addWidget(english, 0, 0)
+    layout.addWidget(french, 0, 1)
+    layout.addWidget(latin, 0, 2)
+    layout.addWidget(spanish, 0, 3)
+    layout.addWidget(physics, 1, 0)
+    layout.addWidget(chemistry, 1, 1)
+    layout.addWidget(maths, 1, 2)
+    layout.addWidget(geography, 1, 3)
 
     return layout
