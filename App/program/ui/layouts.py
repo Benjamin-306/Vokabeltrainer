@@ -16,6 +16,8 @@ from PySide6.QtCore import Qt
 
 from ui import widgets
 
+from logic import languages
+
 import imp_vars
 
 #-------------------------->
@@ -144,5 +146,14 @@ def language_button_layout(font):
     layout.addWidget(chemistry, 1, 1)
     layout.addWidget(maths, 1, 2)
     layout.addWidget(geography, 1, 3)
+
+    english.clicked.connect(lambda: languages.change_language("data/english"))
+    french.clicked.connect(lambda: languages.change_language("data/french"))
+    latin.clicked.connect(lambda: languages.change_language("data/latin"))
+    spanish.clicked.connect(lambda: languages.change_language("data/spanish"))
+    physics.clicked.connect(lambda: languages.change_language("data/physics"))
+    chemistry.clicked.connect(lambda: languages.change_language("data/chemistry"))
+    maths.clicked.connect(lambda: languages.change_language("data/maths"))
+    geography.clicked.connect(lambda: languages.change_language("data/geography"))
 
     return layout
